@@ -8,6 +8,12 @@ A quieter, more considered email experience for Thunderbird. Native first, light
 
 Thunderbird UX refines the existing desktop interface rather than replacing it. It uses plain JavaScript, CSS and SVG, with no runtime frameworks, accounts, servers or telemetry. Thunderbird remains responsible for receiving, reading, composing and sending mail.
 
+<img width="1220" height="808" alt="04-porcelain-workspace-clean" src="https://github.com/user-attachments/assets/6430c6f0-cb10-48b4-87a9-dd35aeea5fae" />
+<img width="1220" height="808" alt="03-appearance-settings-clean" src="https://github.com/user-attachments/assets/bd866fd5-fc24-4314-9028-eff985d743e2" />
+<img width="1220" height="808" alt="02-focus-workspace-clean" src="https://github.com/user-attachments/assets/cc535720-f43a-42fc-9c81-44666f121305" />
+<img width="1511" height="808" alt="01-obsidian-workspace-clean" src="https://github.com/user-attachments/assets/526eaefd-4ca3-44ab-bc28-430ffc591ee3" />
+
+
 ## Features
 
 - Five appearance modes: System, Graphite, Midnight, Obsidian and Porcelain.
