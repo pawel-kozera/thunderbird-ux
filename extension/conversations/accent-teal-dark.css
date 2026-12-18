@@ -1,0 +1,5 @@
+@-moz-document url("chrome://conversations/content/experiment-api/stub.html"), url-prefix("chrome://conversations/content/experiment-api/stub.html?") {
+@media screen and (not (forced-colors: active)) {
+:root:root:root:root { --pk-accent:#93d8c9 !important; }
+}
+}

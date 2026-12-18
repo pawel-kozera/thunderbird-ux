@@ -1,0 +1,8 @@
+@-moz-document url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+@media (not (forced-colors: active)) {
+#attachmentBucket {background-color:var(--pk-paper)!important;border-color:var(--pk-border)!important;border-radius:var(--pk-control-radius)!important;}
+#attachmentBucket :is(richlistitem,.attachmentItem) {border-radius:var(--pk-control-radius)!important;}
+#attachmentBucket :is(richlistitem,.attachmentItem):not([selected]):not([aria-selected="true"]):hover {background-color:var(--pk-hover)!important;}
+#attachmentBucket :focus-visible {outline:2px solid var(--pk-accent)!important;outline-offset:-2px!important;}
+
+}}

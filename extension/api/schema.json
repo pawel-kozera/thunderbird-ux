@@ -1,0 +1,63 @@
+[
+  {
+    "namespace": "nativeStyle",
+    "functions": [
+      {
+        "name": "setEnabled",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "enabled",
+            "type": "boolean"
+          }
+        ],
+        "returns": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "status",
+        "type": "function",
+        "async": true,
+        "parameters": [],
+        "returns": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "setAppearance",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "palette",
+            "type": "string"
+          },
+          {
+            "name": "accent",
+            "type": "string"
+          },
+          {
+            "name": "avatars",
+            "type": "boolean"
+          },
+          {
+            "name": "features",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "radius",
+            "type": "integer"
+          }
+        ],
+        "returns": {
+          "type": "string"
+        }
+      }
+    ]
+  }
+]

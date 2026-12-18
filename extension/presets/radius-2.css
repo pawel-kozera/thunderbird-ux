@@ -1,0 +1,5 @@
+@-moz-document url("about:3pane"), url("chrome://messenger/content/about3Pane.xhtml"), url("about:message"), url("chrome://messenger/content/aboutMessage.xhtml"), url("chrome://messenger/content/messenger.xhtml"), url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+@media (not (forced-colors: active)) {
+:root:root { --pk-panel-radius:2px!important; --pk-control-radius:2px!important; }
+}
+}

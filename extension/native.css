@@ -1,0 +1,179 @@
+/* Native UI only. No message bodies, no row-height overrides. */
+@-moz-document url("about:3pane"), url("chrome://messenger/content/about3Pane.xhtml"), url("about:message"), url("chrome://messenger/content/aboutMessage.xhtml"), url("chrome://messenger/content/messenger.xhtml"), url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+@media (not (forced-colors: active)) {
+:root { --pk-bg:#f4f6fa; --pk-side:#e8edf4; --pk-paper:#fff; --pk-text:#222d3e; --pk-muted:#53647b; --pk-border:#d6dfe9; --pk-hover:#e7effa; --pk-select:#d1e4ff; --pk-accent:#245fbb; }
+@media (prefers-color-scheme:dark) { :root { --pk-bg:#1f1f1f; --pk-side:#181818; --pk-paper:#1f1f1f; --pk-text:#dedede; --pk-muted:#a5a5a5; --pk-border:#353535; --pk-hover:#292929; --pk-select:#25364a; --pk-accent:#75b6f2; } }
+:root { background-color:var(--pk-bg) !important; }
+#folderPane, #spacesToolbar { background:var(--pk-side) !important; color:var(--pk-text) !important; }
+#threadPane, #threadTree, #messagePane { background-color:var(--pk-paper) !important; color:var(--pk-text) !important; }
+#folderPane { padding-inline:8px !important; }
+#folderPaneHeaderBar, #threadPaneHeader, #quickFilterBar { background:var(--pk-paper) !important; color:var(--pk-text) !important; border:0 !important; border-bottom:1px solid var(--pk-border) !important; }
+#folderPaneHeaderBar { background:var(--pk-side) !important; }
+#threadPaneHeader { padding:12px 14px !important; }
+#threadPaneFolderName { font-size:1.35em !important; font-weight:700 !important; letter-spacing:-.025em !important; }
+#folderTree li > .container { border-radius:8px !important; margin-inline:3px !important; padding-inline:8px !important; }
+#folderTree li > .container:hover { background-color:var(--pk-hover) !important; }
+#folderTree li[aria-selected="true"] > .container, #folderTree li.selected > .container { background-color:var(--pk-select) !important; color:var(--pk-text) !important; box-shadow:inset 3px 0 var(--pk-accent) !important; }
+#folderTree .name { font-weight:500 !important; }
+#folderTree li[aria-selected="true"] .name { font-weight:700 !important; }
+#folderPaneSplitter,#threadPaneSplitter { background:var(--pk-border) !important; }
+#threadTree .card-container { border-radius:9px !important; margin-inline:6px !important; padding-inline:9px !important; box-shadow:inset 0 -1px var(--pk-border) !important; }
+#threadTree tr:has(.card-container):not([aria-selected="true"]):not(.selected):hover .card-container { background-color:var(--pk-hover) !important; }
+#threadTree tr[aria-selected="true"] .card-container,#threadTree tr.selected .card-container { background-color:var(--pk-select) !important; color:var(--pk-text) !important; box-shadow:inset 3px 0 var(--pk-accent) !important; }
+#threadTree .sender { font-weight:650 !important; letter-spacing:-.01em !important; }
+#threadTree .subject { font-weight:400 !important; }
+#threadTree .date { font-size:.87em !important; color:var(--pk-muted) !important; font-variant-numeric:tabular-nums !important; }
+#threadTree tr.unread .sender,#threadTree tr.unread .subject,#threadTree tr[data-properties~="unread"] .sender,#threadTree tr[data-properties~="unread"] .subject { font-weight:750 !important; }
+#threadTree .read-status-column { color:var(--pk-accent) !important; }
+#msgHeaderView, #expandedHeaderView, #attachmentView { background:var(--pk-paper) !important; color:var(--pk-text) !important; border-color:var(--pk-border) !important; }
+#msgHeaderView { padding:12px 16px !important; }
+#expandedsubjectBox,#expandedsubjectBox .headerValue { font-size:1.12em !important; font-weight:700 !important; }
+#unifiedToolbar,#unified-toolbar,#composeToolbar2,#headers-box { background:var(--pk-side) !important; color:var(--pk-text) !important; border-color:var(--pk-border) !important; }
+#unifiedToolbar button,#unified-toolbar button,#quickFilterBar button,#msgHeaderView button,#msgHeaderView toolbarbutton,#composeToolbar2 toolbarbutton { border-radius:8px !important; }
+#quickFilterBar input,#unifiedToolbar input,#unified-toolbar input { border-radius:9px !important; }
+#folderTree :focus-visible,#threadTree :focus-visible,#msgHeaderView :focus-visible { outline:2px solid var(--pk-accent) !important; outline-offset:-2px !important; }
+/* 0.6: flat editor-inspired surfaces; preserve virtual row geometry. */
+#threadTree :is(.card-container,.thread-card-container) {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  border-radius: 3px !important;
+  box-shadow: inset 0 -1px color-mix(in srgb,var(--pk-border) 55%,transparent) !important;
+  margin-inline: 4px !important;
+  padding-inline: 10px !important;
+}
+#threadTree tr:not(.selected):not([aria-selected="true"]):hover :is(.card-container,.thread-card-container) { background-color:var(--pk-hover) !important; }
+#threadTree tr:is(.selected,[aria-selected="true"]) :is(.card-container,.thread-card-container) { background-color:var(--pk-select) !important; box-shadow:inset 2px 0 var(--pk-accent) !important; color:var(--pk-text) !important; }
+#threadTree tr:is(.selected,[aria-selected="true"]) { background-color:var(--pk-select) !important; }
+#threadTree .sender { font-weight:500 !important; color:var(--pk-text) !important; }
+#threadTree .subject { color:var(--pk-muted) !important; font-weight:400 !important; }
+#threadTree tr:is(.unread,[data-properties~="unread"]) :is(.sender,.subject) { color:var(--pk-text) !important; font-weight:650 !important; }
+#threadTree tr:is(.selected,[aria-selected="true"]) .subject { color:var(--pk-text) !important; }
+#threadTree .date { color:var(--pk-muted) !important; }
+#threadPaneHeader, #folderPaneHeaderBar { padding-inline:12px !important; }
+#threadPaneFolderName { font-weight:600 !important; letter-spacing:0 !important; }
+#quickFilterBar { padding-inline:8px !important; }
+#quickFilterBar :is(button,toolbarbutton), #msgHeaderView :is(button,toolbarbutton), #unifiedToolbar button, #unified-toolbar button { border-radius:4px !important; }
+#msgHeaderView :is(button,toolbarbutton):not([aria-pressed="true"]):not([checked="true"]):not([disabled]):not(:hover):not(:focus-visible) { background-color:transparent !important; border-color:transparent !important; box-shadow:none !important; }
+#msgHeaderView :is(button,toolbarbutton):not([disabled]):hover { background-color:var(--pk-hover) !important; }
+#msgHeaderView { border-bottom:1px solid var(--pk-border) !important; }
+#expandedsubjectBox,#expandedsubjectBox .headerValue { font-size:1.22em !important; font-weight:600 !important; }
+#folderTree li > .container { border-radius:3px !important; }
+#folderTree li:is([aria-selected="true"],.selected) > .container { box-shadow:inset 2px 0 var(--pk-accent) !important; }
+#tabs-toolbar,#tabmail-tabs,#spacesToolbar { background-color:var(--pk-side) !important; border-color:var(--pk-border) !important; }
+#tabmail-tabs .tabmail-tab { border-radius:0 !important; }
+#tabmail-tabs .tabmail-tab[selected="true"] { background-color:var(--pk-paper) !important; box-shadow:inset 0 2px var(--pk-accent) !important; }
+
+/* Studio: shared surfaces, no changes to virtual row height or pane visibility. */
+:root {
+ --pk-bg:#e9e8e5; --pk-side:#f1f0ed; --pk-paper:#fafaf8; --pk-text:#292b2e; --pk-muted:#62656a; --pk-border:#d7d7d2; --pk-hover:#eae9e5; --pk-select:#dce7f1; --pk-accent:#365f87; --pk-control:#eeede9;
+ --pk-panel-radius:10px; --pk-control-radius:6px; --pk-gap:6px;
+}
+@media (prefers-color-scheme:dark) { :root { --pk-bg:#141414; --pk-side:#1b1b1b; --pk-paper:#202020; --pk-text:#e4e4e4; --pk-muted:#a8a8a8; --pk-border:#303030; --pk-hover:#292929; --pk-select:#303d49; --pk-accent:#9cccf6; --pk-control:#292929; } }
+#folderPane,#threadPane,#messagePane { border:0 !important; border-radius:var(--pk-panel-radius) !important; background-clip:padding-box !important; }
+/* Keep native grid tracks and splitter hit areas; inset the surfaces rather than changing track widths. */
+#folderPane,#threadPane,#messagePane { margin-block:3px !important; margin-inline:3px !important; min-inline-size:0; }
+#folderPaneSplitter,#threadPaneSplitter { background-color:transparent !important; border-color:transparent !important; box-shadow:none !important; }
+#folderPaneSplitter:hover,#threadPaneSplitter:hover { background:var(--pk-accent) !important; }
+#folderPaneHeaderBar,#threadPaneHeader,#quickFilterBar,#msgHeaderView,#expandedHeaderView,#tabs-toolbar,#tabmail-tabs,#unifiedToolbar,#unified-toolbar,#spacesToolbar { border-color:transparent !important; box-shadow:none !important; }
+#threadPaneHeader,#folderPaneHeaderBar,#quickFilterBar,#msgHeaderView { border-bottom:0 !important; }
+#threadPaneHeader { padding:10px 12px 6px !important; }
+#threadPaneFolderName { font-size:1.4em !important; font-weight:650 !important; }
+#threadTree tr:has(:is(.card-container,.thread-card-container)) { background-color:transparent !important; border-color:transparent !important; box-shadow:none !important; }
+#threadTree tr:has(:is(.card-container,.thread-card-container)) :is(.card-container,.thread-card-container) { border-color:transparent !important; box-shadow:none !important; border-radius:var(--pk-control-radius) !important; }
+#threadTree tr:is(.selected,[aria-selected="true"]) :is(.card-container,.thread-card-container) { background-color:var(--pk-select) !important; box-shadow:none !important; }
+#threadTree .sender { font-weight:500 !important; }
+#threadTree .subject { color:var(--pk-muted) !important; }
+#threadTree tr:is(.unread,[data-properties~="unread"]) :is(.sender,.subject) { font-weight:650 !important; color:var(--pk-text) !important; }
+#folderTree li > .container { border-radius:6px !important; }
+#folderTree li:is([aria-selected="true"],.selected) > .container { box-shadow:none !important; }
+#quickFilterBar { background:var(--pk-paper) !important; padding:3px 8px 8px !important; }
+#quickFilterBar :is(input,search-textbox),#unifiedToolbar :is(input,search-textbox),#unified-toolbar :is(input,search-textbox),#searchInput { background-color:var(--pk-control) !important; border-color:transparent !important; border-radius:6px !important; box-shadow:none !important; }
+#quickFilterBar :is(button,toolbarbutton),#threadPaneHeader :is(button,toolbarbutton),#msgHeaderView :is(button,toolbarbutton),#composeToolbar2 toolbarbutton,#unifiedToolbar button,#unified-toolbar button { border-radius:6px !important; border-color:transparent !important; box-shadow:none !important; }
+#quickFilterBar :is(button,toolbarbutton):not([checked="true"]):not([aria-pressed="true"]):not([selected="true"]):not(:checked):not(:hover):not(:focus-visible),#threadPaneHeader button:not([aria-pressed="true"]):not(:hover):not(:focus-visible),#msgHeaderView :is(button,toolbarbutton):not([checked="true"]):not([aria-pressed="true"]):not(:hover):not(:focus-visible) { background-color:transparent !important; }
+#quickFilterBar :is(button,toolbarbutton):is([checked="true"],[aria-pressed="true"],:checked) { background-color:var(--pk-select) !important; color:var(--pk-text) !important; }
+#quickFilterBar :is(button,toolbarbutton):not([disabled]):hover,#msgHeaderView :is(button,toolbarbutton):not([disabled]):hover { background-color:var(--pk-hover) !important; }
+#header-view-toolbar,#headerViewToolbar { background:var(--pk-control) !important; border:0 !important; border-radius:6px !important; padding:3px !important; box-shadow:none !important; }
+#msgHeaderView { padding:12px 16px !important; border-radius:10px 10px 0 0 !important; }
+#expandedsubjectBox,#expandedsubjectBox .headerValue { font-size:1.32em !important; font-weight:650 !important; }
+#tabmail-tabs .tabmail-tab { border-radius:6px !important; border-color:transparent !important; box-shadow:none !important; }
+#tabmail-tabs .tabmail-tab[selected="true"] { background:var(--pk-control) !important; box-shadow:none !important; }
+#spacesToolbar :is(button,toolbarbutton) { border-radius:6px !important; border-color:transparent !important; }
+#composeToolbar2,#headers-box { background:var(--pk-side) !important; border-color:transparent !important; }
+#composeToolbar2 toolbarbutton:not(:hover):not(:focus-visible):not([checked="true"]) { background-color:transparent !important; }
+#quickFilterBar :focus-visible,#threadPaneHeader :focus-visible,#msgHeaderView :focus-visible,#unifiedToolbar :focus-visible,#unified-toolbar :focus-visible,#composeToolbar2 :focus-visible,#tabmail-tabs :focus-visible,#spacesToolbar :focus-visible { outline:2px solid var(--pk-accent) !important; outline-offset:-2px !important; }
+}
+}
+
+@-moz-document url("about:3pane"), url("chrome://messenger/content/about3Pane.xhtml"), url("about:message"), url("chrome://messenger/content/aboutMessage.xhtml"), url("chrome://messenger/content/messenger.xhtml"), url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+@media (not (forced-colors: active)) {
+/* 1.0: Studio control grouping, typography and focus. */
+#threadPaneHeader :is(button,toolbarbutton), #quickFilterBarContainer :is(button,toolbarbutton), #quick-filter-bar :is(button,toolbarbutton), #quickFilterBar :is(button,toolbarbutton) {
+ --button-background-color:transparent !important; --button-border-color:transparent !important; --button-hover-background-color:var(--pk-hover) !important; --button-active-background-color:var(--pk-select) !important; border-color:transparent !important; box-shadow:none !important; border-radius:6px !important;
+}
+:is(#quickFilterBarContainer,#quick-filter-bar,#quickFilterBar) :is(button,toolbarbutton):not([disabled]):not([checked="true"]):not([aria-pressed="true"]):not(:checked):not(:hover):not(:focus-visible) {background-color:transparent !important;}
+:is(#quickFilterBarContainer,#quick-filter-bar,#quickFilterBar) :is(button,toolbarbutton):is([checked="true"],[aria-pressed="true"],:checked) {background-color:var(--pk-select) !important;color:var(--pk-text) !important;}
+:is(#quickFilterBarContainer,#quick-filter-bar,#quickFilterBar) :is(.quickFilterButtons,#quickFilterButtons) {background:var(--pk-control) !important;border:0 !important;border-radius:7px !important;box-shadow:none !important;}
+:is(#quickFilterBarContainer,#quick-filter-bar,#quickFilterBar) :is(input,search-textbox) {background-color:var(--pk-control) !important;color:var(--pk-text) !important;border-color:transparent !important;border-radius:7px !important;box-shadow:none !important;}
+#threadTree .sender {font-weight:600 !important;}
+#threadTree tr:is(.unread,[data-properties~="unread"]) .sender {font-weight:750 !important;}
+#threadTree .subject {font-size:1em !important;}
+#threadTree .date {font-size:.88em !important;}
+#threadTree .card-container {padding-inline:10px !important;}
+#threadTree .account-indicator {border-radius:3px !important;}
+#msgHeaderView {background:var(--pk-paper) !important;}
+#expandedsubjectBox,#expandedsubjectBox .headerValue {font-size:1.35em !important;line-height:1.35 !important;}
+#header-view-toolbar,#headerViewToolbar {background:var(--pk-control) !important;}
+#composeToolbar2,#headers-box,#FormatToolbar {background:var(--pk-paper) !important;color:var(--pk-text) !important;border-color:transparent !important;box-shadow:none !important;}
+#composeToolbar2 :is(button,toolbarbutton),#FormatToolbar :is(button,toolbarbutton) {border-radius:6px !important;border-color:transparent !important;box-shadow:none !important;}
+#msgSubject {font-size:1.2em !important;font-weight:600 !important;background-color:var(--pk-control) !important;color:var(--pk-text) !important;border-color:transparent !important;border-radius:6px !important;}
+#headers-box :is(input,textarea,menulist) {border-radius:6px !important;}
+:is(#quickFilterBarContainer,#quick-filter-bar,#quickFilterBar,#headers-box,#FormatToolbar) :focus-visible,#msgSubject:focus-visible {outline:2px solid var(--pk-accent) !important;outline-offset:-2px !important;}
+/* Optional initials: decoration only, native read state and account marker stay intact. */
+#threadTree :is(.card-container,.thread-card-container)[data-pk-initial]::before {content:attr(data-pk-initial);display:grid;place-items:center;flex:none;inline-size:1.65em;block-size:1.65em;align-self:center;border-radius:50%;background:var(--pk-control);color:var(--pk-text);font-size:.85em;font-weight:600;margin-inline-end:6px;pointer-events:none;}
+
+}
+}
+
+@-moz-document url("about:3pane"), url("chrome://messenger/content/about3Pane.xhtml"), url("about:message"), url("chrome://messenger/content/aboutMessage.xhtml"), url("chrome://messenger/content/messenger.xhtml"), url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+@media (not (forced-colors: active)) {
+/* Studio 1.2: quiet structural chrome, preserve native icon rendering. */
+:is(#quickFilterBar,#quick-filter-bar,#quickFilterBarContainer) {border:0!important;box-shadow:none!important;background:var(--pk-paper)!important;}
+:is(#quickFilterBar,#quick-filter-bar,#quickFilterBarContainer) :is(button,toolbarbutton) {color:var(--pk-text)!important;min-inline-size:24px;}
+:is(#quickFilterBar,#quick-filter-bar,#quickFilterBarContainer) :is(button,toolbarbutton):is([aria-pressed=true],[checked=true],:checked) {background-color:var(--pk-select)!important;}
+:is(#quickFilterBar,#quick-filter-bar,#quickFilterBarContainer) :is(button,toolbarbutton):not([disabled]):hover {background-color:var(--pk-hover)!important;}
+:is(#quickFilterBar,#quick-filter-bar,#quickFilterBarContainer) :is(input,search-textbox),#searchInput, #unifiedToolbar input, #unified-toolbar input {border:1px solid transparent!important;background-color:var(--pk-control)!important;border-radius:var(--pk-control-radius)!important;box-shadow:none!important;}
+#msgHeaderView,#expandedHeaderView,#messageHeader {border-block-end:0!important;box-shadow:none!important;}
+#threadPaneFolderCount,#threadPaneSelectedCount {color:var(--pk-muted)!important;font-size:.9em!important;}
+#threadTree .sender {color:var(--pk-text)!important;}
+#threadTree :is(.subject,.date) {color:var(--pk-muted)!important;}
+#threadTree tr:is(.unread,[data-properties~=unread]) :is(.sender,.subject) {color:var(--pk-text)!important;font-weight:650!important;}
+#spacesToolbar :is(button,toolbarbutton) {border-radius:var(--pk-control-radius)!important;}
+#threadPaneHeader :focus-visible,#searchInput:focus-visible,:is(#quickFilterBar,#quick-filter-bar,#quickFilterBarContainer) :focus-visible {outline:2px solid var(--pk-accent)!important;outline-offset:-2px!important;}
+
+}
+}
+
+/* Studio 1.3: native attachments, thread groups and reader chrome. No email body rules. */
+@-moz-document url("about:message"), url("chrome://messenger/content/aboutMessage.xhtml") {
+@media (not (forced-colors: active)) {
+#msgHeaderView {padding-block:14px !important;border-bottom-color:transparent !important;}
+#expandedsubjectBox,#expandedsubjectBox .headerValue {font-weight:650 !important;letter-spacing:-.015em;}
+#attachmentView {border:0 !important;box-shadow:none !important;padding-inline:12px !important;}
+#attachmentBar {background-color:var(--pk-control) !important;border:0 !important;border-radius:var(--pk-control-radius) !important;}
+#attachmentList {background-color:var(--pk-paper) !important;border-color:transparent !important;}
+#attachmentList :is(.attachmentItem,richlistitem) {border-radius:var(--pk-control-radius) !important;}
+#attachmentList :is(.attachmentItem,richlistitem):hover {background-color:var(--pk-hover) !important;}
+#attachmentView :focus-visible {outline:2px solid var(--pk-accent) !important;outline-offset:-2px !important;}
+}}
+@-moz-document url("about:3pane"), url("chrome://messenger/content/about3Pane.xhtml") {
+@media (not (forced-colors: active)) {
+#threadTree tr:is(.dummy,[data-properties~="dummy"]) {color:var(--pk-muted) !important;border-color:transparent !important;}
+#threadTree tr:is(.dummy,[data-properties~="dummy"]) .subject {font-weight:600 !important;}
+#threadTree tr:is(.dummy,[data-properties~="dummy"]):hover {background-color:var(--pk-hover) !important;}
+}}
+@-moz-document url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+@media (not (forced-colors: active)) {
+#headers-box :is(.address-row,.address-container) {border-color:transparent !important;}
+#headers-box :is(input,textarea,menulist):focus-visible {outline:2px solid var(--pk-accent) !important;outline-offset:-2px !important;}
+#FormatToolbar {border-radius:var(--pk-control-radius) !important;}
+}}

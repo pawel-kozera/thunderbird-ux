@@ -1,0 +1,5 @@
+@-moz-document url("chrome://conversations/content/experiment-api/stub.html"), url-prefix("chrome://conversations/content/experiment-api/stub.html?") {
+@media screen and (not (forced-colors: active)) {
+:root:root:root {color-scheme:dark !important;--pk-bg:#141414 !important;--pk-side:#1b1b1b !important;--pk-paper:#202020 !important;--pk-text:#e4e4e4 !important;--pk-muted:#a8a8a8 !important;--pk-border:#303030 !important;--pk-hover:#292929 !important;--pk-select:#303d49 !important;--pk-accent:#9cccf6 !important;--pk-control:#292929 !important; }
+}
+}

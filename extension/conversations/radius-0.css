@@ -1,0 +1,5 @@
+@-moz-document url("chrome://conversations/content/experiment-api/stub.html"), url-prefix("chrome://conversations/content/experiment-api/stub.html?") {
+@media screen and (not (forced-colors: active)) {
+:root:root:root:root {--pk-panel-radius:0px !important;--pk-control-radius:0px !important;}
+}
+}

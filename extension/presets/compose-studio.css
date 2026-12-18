@@ -1,0 +1,11 @@
+@-moz-document url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+@media (not (forced-colors: active)) {
+#composeToolbar2 {background-color:var(--pk-paper)!important;border-color:transparent!important;box-shadow:none!important; padding-block:4px!important;}
+#composeToolbar2 toolbarbutton:not([disabled]):not([checked="true"]):not([open="true"]):not(:hover):not(:focus-visible):not(#button-send) {border-color:transparent!important;background-color:transparent!important;box-shadow:none!important;}
+#composeToolbar2 toolbarbutton:not([disabled]):hover {background-color:var(--pk-hover)!important;}
+#headers-box {background-color:var(--pk-paper)!important;border-color:transparent!important;}
+#msgSubject {font-weight:600!important;background-color:var(--pk-control)!important;color:var(--pk-text)!important;border-radius:var(--pk-control-radius)!important;}
+#FormatToolbar {background-color:var(--pk-control)!important;border-color:transparent!important;border-radius:var(--pk-control-radius)!important;}
+#FormatToolbar toolbarbutton {border-radius:var(--pk-control-radius)!important;}
+:is(#composeToolbar2,#headers-box,#FormatToolbar) :focus-visible {outline:2px solid var(--pk-accent)!important;outline-offset:-2px!important;}
+}}

@@ -1,0 +1,59 @@
+@-moz-document url("chrome://conversations/content/experiment-api/stub.html"), url-prefix("chrome://conversations/content/experiment-api/stub.html?") {
+@media screen and (not (forced-colors: active)) {
+/* Independent visual adapter for Thunderbird Conversations 4.3.18. No upstream code or mail frame access. */
+:root { color-scheme: light !important; --pk-bg:#e9e8e5 !important;--pk-side:#f1f0ed !important;--pk-paper:#fafaf8 !important;--pk-text:#292b2e !important;--pk-muted:#62656a !important;--pk-border:#d7d7d2 !important;--pk-hover:#eae9e5 !important;--pk-select:#dce7f1 !important;--pk-accent:#365f87 !important;--pk-control:#eeede9 !important;  --pk-panel-radius:10px; --pk-control-radius:8px; }
+@media (prefers-color-scheme: dark) { :root {color-scheme:dark !important; --pk-bg:#141414 !important;--pk-side:#1b1b1b !important;--pk-paper:#202020 !important;--pk-text:#e4e4e4 !important;--pk-muted:#a8a8a8 !important;--pk-border:#303030 !important;--pk-hover:#292929 !important;--pk-select:#303d49 !important;--pk-accent:#9cccf6 !important;--pk-control:#292929 !important;  } }
+:root {
+ --application-background-color:var(--pk-paper) !important;
+ --application-foreground-color:var(--pk-text) !important;
+ --dull-foreground-color:var(--pk-muted) !important;
+ --email-address-dull-color:var(--pk-muted) !important;
+ --border-color:var(--pk-border) !important;
+ background-color:var(--pk-paper) !important;
+ color:var(--pk-text) !important;
+}
+/* Upstream deliberately scales html to 70% on Windows; restore a restrained, readable base. */
+:root:root {font-size:100% !important;}
+body {background-color:var(--pk-paper) !important;color:var(--pk-text) !important;font:0.875rem/1.5 system-ui,sans-serif !important;}
+#conversationWrapper {padding:0 0 12px !important;}
+#messageList {margin-block:8px 0 !important;}
+#messageList > .message {background-color:var(--pk-paper) !important;border:1px solid transparent !important;border-radius:var(--pk-panel-radius) !important;box-shadow:none !important;margin:0 8px 8px !important;}
+#messageList > .message:not(:last-child) {border-bottom-color:transparent !important;}
+#messageList > .message:focus-visible {outline:2px solid var(--pk-accent) !important;outline-offset:-2px !important;}
+/* Document-level host styles; known open roots are handled separately by the optional adapter. */
+conversation-header {display:block;color:var(--pk-text) !important;}
+conversation-footer {display:block;color:var(--pk-muted) !important;}
+#messageList .messageHeader {color:var(--pk-text) !important;border-radius:var(--pk-control-radius) !important;padding-inline:12px !important;}
+#messageList .author {font-weight:600 !important;}
+#messageList .snippet {color:var(--pk-muted) !important;}
+#messageList .messageBody {padding-inline:12px !important;}
+#messageList .quickReply {background-color:var(--pk-control) !important;border:0 !important;border-radius:var(--pk-control-radius) !important;margin:8px !important;padding:8px !important;}
+#messageList .replyBoxWrapper {gap:6px;flex-wrap:wrap;}
+#messageList .replyBox {flex:1 1 110px;width:auto !important;min-height:36px !important;height:auto !important;line-height:1.4 !important;padding:8px 12px !important;margin:0 !important;background-color:var(--pk-paper) !important;border:1px solid var(--pk-border) !important;border-radius:var(--pk-control-radius) !important;color:var(--pk-text) !important;}
+#messageList .replyBox:hover {background-color:var(--pk-hover) !important;}
+#messageList .replyBox:focus-visible {outline:2px solid var(--pk-accent) !important;outline-offset:-2px !important;}
+/* Studio 1.5: distinguish message groups without outlining every action. */
+#messageList {padding-inline:4px !important;}
+#messageList > .message {margin-block-end:10px !important;}
+#messageList .messageHeader {line-height:1.6 !important;min-height:40px;align-items:center;gap:4px;padding-block:7px !important;background-color:var(--pk-control) !important;}
+#messageList .messageHeader.expanded {background-color:transparent !important;}
+#messageList .author {font-size:1em !important;}
+#messageList .smallEmail,#messageList .to {font-size:.88em !important;}
+#messageList .snippet {font-size:.94em !important;}
+#messageList .contactInitials,#messageList .contactAvatar {border-radius:50% !important;}
+#messageList .quickReply {background-color:transparent !important;padding:8px 0 !important;margin:8px 12px !important;}
+#messageList .replyBoxWrapper {justify-content:flex-start;gap:8px !important;}
+#messageList .replyBox {flex:0 1 auto !important;width:auto !important;min-width:96px;max-width:100%;min-height:34px !important;background-color:var(--pk-control) !important;border-color:transparent !important;font-size:inherit !important;}
+#messageList .replyBox:hover {background-color:var(--pk-select) !important;}
+#messageList .replyBox svg-icon::part(svg) {width:16px;height:16px;vertical-align:middle;}
+#messageList .star svg-icon::part(svg) {width:16px;height:16px;}
+/* Only Conversations' junk warning: preserve its flame, label, link and action.
+   Match the native yellow warning convention; other warnings remain upstream. */
+#messageList .junkBar.notificationBar {background-color:#ffe05b !important;color:#272005 !important;border-radius:var(--pk-control-radius) !important;margin:6px 12px !important;padding:8px 12px !important;font-size:.95em !important;}
+#messageList .junkBar.notificationBar a {color:#272005 !important;text-decoration:underline !important;font-weight:600;}
+#messageList .junkBar.notificationBar svg-icon::part(svg) {fill:currentColor !important;width:18px;height:18px;}
+#messageList .junkBar.notificationBar a:focus-visible {outline:2px solid #272005 !important;outline-offset:2px;}
+/* No embedded message-body document styling. Other security notices untouched. */
+
+}
+}

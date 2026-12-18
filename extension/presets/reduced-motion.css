@@ -1,0 +1,5 @@
+@-moz-document url("about:3pane"), url("chrome://messenger/content/about3Pane.xhtml"), url("about:message"), url("chrome://messenger/content/aboutMessage.xhtml"), url("chrome://messenger/content/messenger.xhtml"), url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+@media (not (forced-colors: active)) {
+#folderPane *,#threadPane *,#msgHeaderView *,#composeToolbar2 * {transition-duration:0s!important;animation-duration:0s!important;}
+}
+}

@@ -1,0 +1,35 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const root=new URL('../extension/',import.meta.url), src=n=>fs.readFileSync(new URL(n,root),'utf8');
+const base=JSON.parse(src('manifest.json'));
+assert.equal(base.browser_specific_settings.gecko.id,'thunderbird-ux-native@pkstudio.local');
+assert.deepEqual(base.permissions,['storage','theme','management']);
+assert.deepEqual(Object.keys(base.experiment_apis),['nativeStyle']);
+assert.equal(base.version,'1.5.2');
+const sheets=new Set();
+const service={sheetRegistered:u=>sheets.has(u),loadAndRegisterSheet:u=>{assert(fs.existsSync(new URL(u,root)),u);sheets.add(u)},unregisterSheet:u=>sheets.delete(u)};
+const convDoc={documentURI:'chrome://conversations/content/experiment-api/stub.html?urls=example',querySelectorAll:s=>{assert(!s.includes('iframe'));return s.includes('replyBox')?[{},{}]:[{}]},get body(){throw Error('Never inspect message bodies')}};
+const nativeDoc={documentURI:'about:3pane',querySelector:()=>null,querySelectorAll:s=>s==='browser,iframe'?[{contentDocument:convDoc}]:[]};
+const mainDoc={documentURI:'chrome://messenger/content/messenger.xhtml',querySelector:()=>null,querySelectorAll:s=>s==='browser,iframe'?[{contentDocument:nativeDoc}]:[]};
+const ctx=vm.createContext({ExtensionCommon:{ExtensionAPI:class{}},Cc:{'@mozilla.org/content/style-sheet-service;1':{getService:()=>service}},Ci:{nsIStyleSheetService:{USER_SHEET:1}},Services:{io:{newURI:x=>x},wm:{getEnumerator:()=>[{document:mainDoc}]},obs:{notifyObservers(){}}},Cu:{reportError:console.error}});
+vm.runInContext(src('api/implementation.js'),ctx);const instance=vm.runInContext('new nativeStyle()',ctx), api=instance.getAPI({extension:{rootURI:{resolve:x=>x}}}).nativeStyle;
+await api.setEnabled(true);
+let r=JSON.parse(await api.setAppearance('graphite','blue',false,['conversations-adapter','borders'],14));
+assert(r.registered.includes('conversations/base.css'));assert(r.registered.includes('conversations/graphite.css'));assert(r.registered.includes('conversations/accent-blue-dark.css'));assert(r.registered.includes('conversations/radius-14.css'));assert(r.registered.includes('conversations/borders.css'));assert.equal(r.coverage.conversationReaders,1);assert.equal(r.coverage.conversationCards,1);assert.equal(r.coverage.inlineReplyControls,2);
+r=JSON.parse(await api.setAppearance('porcelain','teal',false,['conversations-adapter','square'],12));assert(!sheets.has('conversations/graphite.css'));assert(sheets.has('conversations/porcelain.css'));assert(sheets.has('conversations/accent-teal-light.css'));assert(sheets.has('conversations/radius-0.css'));assert(!sheets.has('conversations/borders.css'));
+r=JSON.parse(await api.setAppearance('system','amber',false,[],10));assert(![...sheets].some(s=>s.startsWith('conversations/')));assert(sheets.has('native.css'));
+await api.setAppearance('system','amber',false,['conversations-adapter'],10);assert(sheets.has('conversations/accent-amber.css'));await api.setEnabled(false);assert.equal(sheets.size,0);
+await api.setEnabled(true);await api.setAppearance('graphite','blue',false,['conversations-adapter'],10);instance.onShutdown(false);assert.equal(sheets.size,0);
+// Management detection and saved-versus-effective state, no new permissions.
+let addOns=[],stored={palette:'graphite',accent:'blue',avatars:false,features:['conversations-adapter'],release120:true},args=[],listener,events=[];let enabled=false;
+const browser={storage:{local:{get:async()=>stored,set:async s=>{stored={...s}}}},nativeStyle:{setEnabled:async v=>JSON.stringify({active:enabled=v}),setAppearance:async(...v)=>{args=v;return '{}'},status:async()=>JSON.stringify({active:enabled})},theme:{reset:async()=>{},update:async()=>{}},management:{getAll:async()=>addOns,...Object.fromEntries(['onEnabled','onDisabled','onUninstalled','onInstalled'].map(x=>[x,{addListener:f=>events.push(f)}]))},mailTabs:{},runtime:{onMessage:{addListener:f=>listener=f}}};
+const bctx=vm.createContext({browser,console});vm.runInContext(src('core.js'),bctx);vm.runInContext(src('background.js'),bctx);
+r=await listener({type:'status'});assert.equal(r.conversations.installed,false);assert(r.settings.features.includes('conversations-adapter'));assert(!args[3].includes('conversations-adapter'));
+addOns=[{id:'gconversation@xulforum.org',enabled:true,version:'4.3.18'}];events[3](addOns[0]);r=await listener({type:'status'});assert.equal(r.conversations.enabled,true);assert(args[3].includes('conversations-adapter'));
+addOns[0].enabled=false;events[1](addOns[0]);r=await listener({type:'status'});assert.equal(r.conversations.enabled,false);assert(!args[3].includes('conversations-adapter'));assert(r.settings.features.includes('conversations-adapter'));
+addOns[0].enabled=true;await listener({type:'apply',settings:{features:[]}});assert(!args[3].includes('conversations-adapter'));await listener({type:'apply',settings:{enabled:false,features:['conversations-adapter']}});assert.equal(enabled,false);
+for(const name of fs.readdirSync(new URL('conversations/',root))){const css=src('conversations/'+name);assert(css.startsWith('@-moz-document url("chrome://conversations/content/experiment-api/stub.html"), url-prefix("chrome://conversations/content/experiment-api/stub.html?")'));assert(!/\biframe\s*[{,:]/.test(css));assert(!/\.(?:phishingBar|openpgpBar)\b/.test(css));assert(!css.replaceAll('.junkBar.notificationBar','').includes('.notificationBar'));assert(!/\b(?:https?:|moz-extension:)/.test(css));}
+assert(!/#qfb-/i.test(src('presets/icons.css')));
+assert(!/background:\s*(?:transparent|var\(--pk-(?:hover|select)\))\s*!important/.test(src('native.css')));
+console.log('PASS: unchanged identity/permissions, exact adapter scope, opt-in detection, palette/radius/cleanup, diagnostics and native icon layer preservation');

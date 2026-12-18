@@ -1,0 +1,5 @@
+@-moz-document url("about:3pane"), url("chrome://messenger/content/about3Pane.xhtml"), url("about:message"), url("chrome://messenger/content/aboutMessage.xhtml"), url("chrome://messenger/content/messenger.xhtml"), url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+@media (not (forced-colors: active)) {
+#threadTree tr:is(.unread,[data-properties~=unread]) .sender::after {content:"";display:inline-block;inline-size:5px;block-size:5px;border-radius:50%;background:var(--pk-accent);margin-inline-start:5px;vertical-align:middle;}
+}
+}

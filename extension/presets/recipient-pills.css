@@ -1,0 +1,9 @@
+@-moz-document url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+@media (not (forced-colors: active)) {
+/* Preserve error, warning, selected and editing states. */
+#headers-box :is(mail-address-pill,.address-pill):not([selected]):not([aria-selected="true"]):not([invalid]):not([error]):not([warning]):not([editing]):not(.error):not(.warning):not(.invalid):not(:focus-within) {border-radius:var(--pk-control-radius)!important;}
+#headers-box :is(mail-address-pill,.address-pill):focus-visible {outline:2px solid var(--pk-accent)!important;outline-offset:-2px!important;}
+#headers-box .address-row {padding-block:2px!important;}
+#headers-box .address-container {border-radius:var(--pk-control-radius)!important;}
+
+}}

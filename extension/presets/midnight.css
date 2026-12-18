@@ -1,0 +1,7 @@
+@-moz-document url("about:3pane"), url("chrome://messenger/content/about3Pane.xhtml"), url("about:message"), url("chrome://messenger/content/aboutMessage.xhtml"), url("chrome://messenger/content/messenger.xhtml"), url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+@media (not (forced-colors: active)) {
+:root:root { --pk-bg:#10141c !important;--pk-side:#171d27 !important;--pk-paper:#1c2430 !important;--pk-text:#e4eaf4 !important;--pk-muted:#aab9ce !important;--pk-border:#303c4c !important;--pk-hover:#293443 !important;--pk-select:#344760 !important;--pk-accent:#aacbfa !important;--pk-control:#263140 !important; }
+:root:root { --toolbar-bgcolor:var(--pk-bg) !important; --toolbar-color:var(--pk-text) !important; --lwt-text-color:var(--pk-text) !important; --lwt-accent-color:var(--pk-bg) !important; }
+
+}
+}
