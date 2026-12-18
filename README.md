@@ -31,10 +31,10 @@ Requires Thunderbird **162.x** (desktop). Other versions are not declared compat
 
 1. Download `thunderbird-ux-v1.5.2.xpi` from [GitHub Releases](https://github.com/pawel-kozera/thunderbird-ux/releases/latest).
 2. In Thunderbird, open **Add-ons and Themes**, click the gear and choose **Install Add-on From File**.
-3. Select the XPI and review the permission prompt. Restart Thunderbird after installing or updating.
+3. Select the XPI and review the permission prompt. Restart Thunderbird after installing.
 4. Open **Thunderbird UX → Preferences**, choose your appearance and select **Apply appearance**.
 
-For the intended layout, choose Modern or Focus under Workspace, and use Thunderbird's Cards View. Existing users can install over v1.3–1.5 without changing their add-on identity. If upgrading from the old three-component releases, switch to Thunderbird's System theme and disable the separate Thunderbird UX Theme and Controls before updating the Native component.
+For the intended layout, choose Modern or Focus under Workspace, and use Thunderbird's Cards View.
 
 ### Settings
 
