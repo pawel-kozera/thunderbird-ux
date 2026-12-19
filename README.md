@@ -4,7 +4,7 @@
 
 A quieter, more considered email experience for Thunderbird. Native first, lightweight and configurable.
 
-**Made by PK Studio** · [pkozera.com](https://pkozera.com) · [GitHub](https://github.com/pawel-kozera/thunderbird-ux)
+**Made by PK Studio** · [pkozera.com](https://pkozera.com) · [Thunderbird Add-on Download]([https://github.com/pawel-kozera/thunderbird-ux](https://addons.thunderbird.net/en-US/thunderbird/addon/thunderbird-ux/))
 
 Thunderbird UX refines the existing desktop interface rather than replacing it. It uses plain JavaScript, CSS and SVG, with no runtime frameworks, accounts, servers or telemetry. Thunderbird remains responsible for receiving, reading, composing and sending mail.
 
