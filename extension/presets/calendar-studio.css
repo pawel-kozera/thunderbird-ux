@@ -1,0 +1,78 @@
+@-moz-document url("chrome://messenger/content/messenger.xhtml") {
+@media (not (forced-colors: active)) {
+#today-pane-panel,#calendar-view-box,#calendar-task-box,#calendar-list-pane {background-color:var(--pk-paper)!important;color:var(--pk-text)!important;border-color:transparent!important;border-radius:var(--pk-panel-radius)!important;min-inline-size:0;}
+#today-pane-panel {margin:3px!important;padding:6px!important;}
+#today-pane-panel .sidebar-header,#calendarViewHeader,#agenda-toolbar,#task-addition-box,#task-actions-toolbar {background-color:var(--pk-paper)!important;color:var(--pk-text)!important;border-color:transparent!important;box-shadow:none!important;}
+#today-pane-header,#intervalDescription {font-weight:650!important;}
+#today-minimonth-box,#mini-day-box, #calendar-list-inner-pane {background-color:var(--pk-control)!important;border:0!important;border-radius:var(--pk-control-radius)!important;padding:4px!important;}
+calendar-minimonth {color:var(--pk-text)!important;background-color:var(--pk-paper)!important;border-color:transparent!important;border-radius:var(--pk-control-radius)!important;max-inline-size:100%;}
+calendar-minimonth .minimonth-header,calendar-minimonth .minimonth-calendar {background-color:var(--pk-paper)!important;color:var(--pk-text)!important;border-color:transparent!important;}
+calendar-minimonth .minimonth-nav-section {background-color:var(--pk-control)!important;border-radius:var(--pk-control-radius)!important;}
+calendar-minimonth :is(.minimonth-month-name,.minimonth-year-name) {background-color:transparent!important;color:var(--pk-text)!important;border:0!important;}
+calendar-minimonth .minimonth-day {border-radius:4px!important;color:var(--pk-text)!important;}
+calendar-minimonth .minimonth-day:not([busy]):not([selected]):not([today="true"]):not([othermonth="true"]) {background-color:var(--pk-paper)!important;}
+calendar-minimonth .minimonth-day[othermonth="true"] {color:var(--pk-muted)!important;}
+calendar-minimonth .minimonth-day[selected] {background-color:var(--pk-select)!important;color:var(--pk-text)!important;}
+calendar-minimonth .minimonth-day[today="true"] {outline:1px solid var(--pk-accent)!important;outline-offset:-1px!important;}
+calendar-minimonth .minimonth-day:focus-visible {outline:2px solid var(--pk-accent)!important;outline-offset:-2px!important;}
+calendar-minimonth .minimonth-day:not([selected]):not([today="true"]):not([othermonth="true"]):not([busy]):not([disabled]):hover {outline:1px solid var(--pk-accent)!important;outline-offset:-1px;}
+#agenda-container,#todo-tab-panel,#calendar-task-tree-detail,#calendar-task-details-container,#view-box {background-color:var(--pk-paper)!important;border-color:transparent!important;border-radius:var(--pk-control-radius)!important;color:var(--pk-text)!important;}
+#agenda .agenda-date-header {background-color:var(--pk-control)!important;color:var(--pk-text)!important;font-weight:600!important;border-radius:var(--pk-control-radius)!important;padding-inline:8px!important;}
+#agenda .agenda-listitem-details {border-radius:var(--pk-control-radius)!important;}
+#calendar-list li {border-radius:var(--pk-control-radius)!important;}
+#calendar-list li[aria-selected="true"] {background-color:var(--pk-select)!important;color:var(--pk-text)!important;}
+#calendarViewHeader {display:flex;flex-wrap:wrap;gap:8px;padding:8px!important;}
+#calendarViewHeader .navigation-inner-box {min-inline-size:0;flex-wrap:wrap;gap:4px;}
+#viewToggle {background-color:var(--pk-control)!important;border-radius:var(--pk-control-radius)!important;padding:3px!important;}
+#viewToggle button {border-radius:var(--pk-control-radius)!important;}
+#viewToggle button[aria-selected="true"] {background-color:var(--pk-select)!important;color:var(--pk-text)!important;}
+#calendar-task-box :is(input[type="search"],.task-edit-field),#todo-tab-panel .task-edit-field {background-color:var(--pk-control)!important;color:var(--pk-text)!important;border-color:var(--pk-border)!important;border-radius:var(--pk-control-radius)!important;}
+#calendar-task-tree,#unifinder-todo-tree {background-color:var(--pk-paper)!important;color:var(--pk-text)!important;border-color:transparent!important;}
+:is(#today-pane-panel,#calendar-view-box,#calendar-task-box,#calendar-list-pane) :is(button,toolbarbutton):not([disabled]):hover {border-radius:var(--pk-control-radius)!important;}
+:is(#today-pane-panel,#calendar-view-box,#calendar-task-box,#calendar-list-pane) :focus-visible {outline:2px solid var(--pk-accent)!important;outline-offset:-2px!important;}
+#today-splitter,#today-pane-splitter,#calsidebar_splitter,#calendar-view-splitter,#calendar-task-view-splitter {background-color:transparent!important;border-color:transparent!important;}
+#today-splitter:hover,#today-pane-splitter:hover,#calsidebar_splitter:hover,#calendar-view-splitter:hover,#calendar-task-view-splitter:hover {background-color:var(--pk-accent)!important;}
+/* Use native calendar tokens for day/week/multiweek/month; retain event colours and drag geometry. */
+#calendar-view-box,#view-box {
+ --viewColor:var(--pk-text)!important;
+ --viewBackground:var(--pk-paper)!important;
+ --viewBorderColor:color-mix(in srgb,var(--pk-text) 13%,var(--pk-paper))!important;
+ --viewCalendarHeaderBackground:var(--pk-control)!important;
+ --viewHighlightBorderColor:var(--pk-accent)!important;
+ --viewTodayColor:var(--pk-text)!important;
+ --viewTodayBackground:color-mix(in srgb,var(--pk-accent) 7%,var(--pk-paper))!important;
+ --viewTodayLabelColor:var(--pk-text)!important;
+ --viewTodayLabelBackground:var(--pk-select)!important;
+ --viewTodayDayLabelBackground:var(--pk-select)!important;
+ --viewWeekendBackground:color-mix(in srgb,var(--pk-text) 4%,var(--pk-paper))!important;
+ --viewTodayOffBackground:var(--pk-control)!important;
+ --viewTodayWeekendBackground:var(--pk-control)!important;
+ --viewHeaderSelectedBackground:var(--pk-select)!important;
+ --viewDayBoxSelectedBackground:color-mix(in srgb,var(--pk-accent) 13%,var(--pk-paper))!important;
+ --viewDayBoxOffSelectedBackground:var(--pk-select)!important;
+ --viewDayBoxOtherSelectedBackground:var(--pk-select)!important;
+}
+#calendarViewHeader {border-radius:var(--pk-panel-radius)!important;align-items:center;}
+#calendar-view-box :is(.day-column-heading,.multiday-header-corner) {color:var(--pk-text)!important;font-weight:600!important;}
+#calendar-view-box :is(calendar-event-box,calendar-editable-item,calendar-month-day-box-item) {border-radius:var(--pk-control-radius)!important;}
+#calendar-view-box :is(.allday-event-listitem,.multiday-event-listitem) {border-radius:var(--pk-control-radius)!important;}
+#calendar-view-box :is(#viewToggle button,#viewToggle toolbarbutton) {border-color:transparent!important;box-shadow:none!important;}
+#calendar-view-box #viewToggle :is([aria-selected="true"],[selected="true"],[checked="true"]) {background-color:var(--pk-select)!important;color:var(--pk-text)!important;}
+#calendar-view-box #viewToggle button:not([aria-selected="true"]):not([selected="true"]):not([checked="true"]):not(:hover) {background-color:transparent!important;}
+#calendar-list-inner-pane {background-color:var(--pk-paper)!important;}
+#calendar-list li:not([aria-selected="true"]):hover {background-color:var(--pk-hover)!important;}
+#calendar-list li:focus-visible {outline:2px solid var(--pk-accent)!important;outline-offset:-2px!important;}
+/* Calendar can shrink with the Today Pane; allow navigation to wrap rather than clip. */
+#today-pane-panel,#today-minimonth-box,#mini-day-box {box-sizing:border-box;max-inline-size:100%;}
+#today-pane-panel calendar-minimonth,#today-minimonth-box calendar-minimonth {min-inline-size:0!important;width:100%!important;}
+#today-pane-panel calendar-minimonth .minimonth-header {display:flex!important;flex-wrap:wrap!important;justify-content:center;gap:3px;min-inline-size:0;}
+#today-pane-panel calendar-minimonth .minimonth-nav-section {min-inline-size:0;flex:0 1 auto;}
+#today-pane-panel calendar-minimonth .minimonth-calendar {width:100%;table-layout:fixed;}
+calendar-minimonth :is(.minimonth-week,.minimonth-row-header-week) {background-color:var(--pk-paper)!important;color:var(--pk-muted)!important;}
+calendar-minimonth .minimonth-day:is([today="true"],[selected]) {color:var(--pk-text)!important;}
+#today-pane-panel #agenda-container {border:0!important;box-shadow:none!important;}
+#agenda .agenda-date-header {background-color:var(--pk-paper)!important;color:var(--pk-muted)!important;}
+#calendar-task-box :is(#calendar-task-tree,#calendar-task-tree-detail,#calendar-task-details-container) {border-radius:var(--pk-control-radius)!important;}
+#calendar-task-box :is(button,toolbarbutton):focus-visible {outline:2px solid var(--pk-accent)!important;outline-offset:-2px!important;}
+}
+}

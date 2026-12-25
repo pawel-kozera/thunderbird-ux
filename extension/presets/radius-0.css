@@ -1,4 +1,4 @@
-@-moz-document url("about:3pane"), url("chrome://messenger/content/about3Pane.xhtml"), url("about:message"), url("chrome://messenger/content/aboutMessage.xhtml"), url("chrome://messenger/content/messenger.xhtml"), url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+@-moz-document url("about:addressbook"), url("chrome://messenger/content/addressbook/aboutAddressBook.xhtml"), url("about:3pane"), url("chrome://messenger/content/about3Pane.xhtml"), url("about:message"), url("chrome://messenger/content/aboutMessage.xhtml"), url("chrome://messenger/content/messenger.xhtml"), url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
 @media (not (forced-colors: active)) {
 :root:root { --pk-panel-radius:0px!important; --pk-control-radius:0px!important; }
 }

@@ -6,7 +6,7 @@ const base=JSON.parse(src('manifest.json'));
 assert.equal(base.browser_specific_settings.gecko.id,'thunderbird-ux-native@pkstudio.local');
 assert.deepEqual(base.permissions,['storage','theme','management']);
 assert.deepEqual(Object.keys(base.experiment_apis),['nativeStyle']);
-assert.equal(base.version,'1.5.2');
+assert.equal(base.version,'1.6.4');
 const sheets=new Set();
 const service={sheetRegistered:u=>sheets.has(u),loadAndRegisterSheet:u=>{assert(fs.existsSync(new URL(u,root)),u);sheets.add(u)},unregisterSheet:u=>sheets.delete(u)};
 const convDoc={documentURI:'chrome://conversations/content/experiment-api/stub.html?urls=example',querySelectorAll:s=>{assert(!s.includes('iframe'));return s.includes('replyBox')?[{},{}]:[{}]},get body(){throw Error('Never inspect message bodies')}};

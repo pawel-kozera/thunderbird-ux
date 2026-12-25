@@ -57,6 +57,20 @@
         "returns": {
           "type": "string"
         }
+      },
+      {
+        "name": "workspacePreferences",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "request",
+            "type": "string"
+          }
+        ],
+        "returns": {
+          "type": "string"
+        }
       }
     ]
   }

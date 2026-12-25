@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "Thunderbird UX",
-  "version": "1.5.2",
-  "description": "Native Studio appearance, compose polish and optional Conversations compatibility. Made by PK Studio.",
+  "version": "1.6.4",
+  "description": "Native appearance, flexible workspaces, folder defaults, calendar and task styling. Made by PK Studio.",
   "browser_specific_settings": {
     "gecko": {
       "id": "thunderbird-ux-native@pkstudio.local",

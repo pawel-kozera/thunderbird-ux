@@ -1,3 +1,3 @@
-Update Thunderbird UX branding and repository links
+Release Thunderbird UX 1.6.4 New Year update
 
-Add the original PK Studio envelope icon, link the public repository and update release documentation for v1.5.2.
+Replace avatar polling with rendered-row updates, add optional account-coloured avatars and coordinate native notices and quota styling. Consolidate workspace defaults, calendar, contacts, responsive spacing and seamless tabs. Preserve native mail behaviour and critical security indicators.

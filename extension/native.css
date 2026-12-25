@@ -129,7 +129,20 @@
 #headers-box :is(input,textarea,menulist) {border-radius:6px !important;}
 :is(#quickFilterBarContainer,#quick-filter-bar,#quickFilterBar,#headers-box,#FormatToolbar) :focus-visible,#msgSubject:focus-visible {outline:2px solid var(--pk-accent) !important;outline-offset:-2px !important;}
 /* Optional initials: decoration only, native read state and account marker stay intact. */
-#threadTree :is(.card-container,.thread-card-container)[data-pk-initial]::before {content:attr(data-pk-initial);display:grid;place-items:center;flex:none;inline-size:1.65em;block-size:1.65em;align-self:center;border-radius:50%;background:var(--pk-control);color:var(--pk-text);font-size:.85em;font-weight:600;margin-inline-end:6px;pointer-events:none;}
+/* Out-of-flow avatar: never consume a native grid cell. */
+#threadTree :is(.card-container,.thread-card-container)[data-pk-initial] {
+  position:relative!important;
+  padding-inline-start:calc(10px + 1.85rem + 5px)!important;
+}
+#threadTree :is(.card-container,.thread-card-container)[data-pk-initial]::before {
+  content:attr(data-pk-initial);position:absolute;inset-inline-start:10px;inset-block-start:50%;
+  transform:translateY(-50%);display:grid;place-items:center;inline-size:1.85rem;block-size:1.85rem;
+  box-sizing:border-box;border-radius:50%;background:var(--pk-control);color:var(--pk-text);
+  border:1px solid var(--pk-border);font-size:1em;font-weight:600;line-height:1;pointer-events:none;
+}
+#threadTree :is(.card-container,.thread-card-container)[data-pk-initial] .thread-card-column:not(.read-status-column) {min-inline-size:0;}
+#threadTree :is(.card-container,.thread-card-container)[data-pk-initial] .sender {min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
 
 }
 }
@@ -177,3 +190,27 @@
 #headers-box :is(input,textarea,menulist):focus-visible {outline:2px solid var(--pk-accent) !important;outline-offset:-2px !important;}
 #FormatToolbar {border-radius:var(--pk-control-radius) !important;}
 }}
+
+/* Studio notice and storage accents; native actions, thresholds and critical states are unchanged. */
+@-moz-document url("about:message"), url("chrome://messenger/content/aboutMessage.xhtml"), url("chrome://messenger/content/messenger.xhtml") {
+@media (not (forced-colors: active)) {
+#mail-notification-top notification-message[value="remoteContent"],#mail-notification-top notification-message[value="junkContent"] {
+ --message-bar-background-color:color-mix(in srgb,var(--pk-accent) 16%,var(--pk-paper))!important;
+ --message-bar-background-color-warning:color-mix(in srgb,var(--pk-accent) 16%,var(--pk-paper))!important;
+ --message-bar-text-color:var(--pk-text)!important;
+ --message-bar-border-color:var(--pk-accent)!important;
+ --message-bar-icon-color:var(--pk-accent)!important;
+ --message-bar-icon-color-warning:var(--pk-accent)!important;
+ --message-bar-icon-background-color:color-mix(in srgb,var(--pk-accent) 22%,var(--pk-paper))!important;
+ --message-bar-icon-size:20px!important;
+ --message-bar-icon-background-color-warning:color-mix(in srgb,var(--pk-accent) 22%,var(--pk-paper))!important;
+ --message-bar-border-radius:var(--pk-control-radius,6px)!important;
+ border-inline-start:3px solid var(--pk-accent)!important;
+}
+#quotaMeter {border-color:var(--pk-border)!important;background-color:var(--pk-control)!important;border-radius:4px!important;}
+#quotaPanel:not(.alert-critical) #quotaMeter::-moz-progress-bar {background-color:var(--pk-accent)!important;opacity:1!important;border-radius:3px!important;}
+#quotaPanel.alert-warning #quotaMeter {outline:1px solid var(--color-text-warning,#bd8125)!important;outline-offset:1px;}
+#quotaPanel:is(.alert-warning,.alert-critical) #quotaLabel {font-weight:650!important;}
+#quotaLabel {color:var(--pk-text)!important;background-color:var(--pk-paper)!important;border-radius:3px!important;padding-inline:3px!important;align-self:center!important;justify-self:center!important;width:max-content!important;}
+}
+}

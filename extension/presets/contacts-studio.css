@@ -1,0 +1,31 @@
+/* Address book only: preserve native contact editor, cards/table geometry and actions. */
+@-moz-document url("about:addressbook"),url("chrome://messenger/content/addressbook/aboutAddressBook.xhtml") {
+@media (not (forced-colors: active)) {
+:root {--pk-bg:light-dark(#e9e8e5,#141414);--pk-paper:light-dark(#fafaf8,#202020);--pk-side:light-dark(#f1f0ed,#1b1b1b);--pk-text:light-dark(#292b2e,#e4e4e4);--pk-muted:light-dark(#62656a,#a8a8a8);--pk-control:light-dark(#eeede9,#292929);--pk-hover:light-dark(#eae9e5,#292929);--pk-border:light-dark(#d7d7d2,#303030);--pk-select:light-dark(#dce7f1,#303d49);--pk-accent:light-dark(#365f87,#9cccf6);--pk-control-radius:8px;--pk-panel-radius:10px;}
+:root,body {background-color:var(--pk-bg)!important;color:var(--pk-text)!important;}
+body {--layout-background-0:var(--pk-paper)!important;--layout-background-1:var(--pk-control)!important;--layout-border-0:var(--pk-border)!important;--sidebar-background:var(--pk-side)!important;--sidebar-border:var(--pk-border)!important;}
+#booksPane,#cardsPane,#detailsPane {background-color:var(--pk-paper)!important;color:var(--pk-text)!important;border-color:transparent!important;border-radius:var(--pk-panel-radius)!important;margin:3px;min-inline-size:0;}
+#booksPane {background-color:var(--pk-side)!important;}
+#booksPaneHeaderBar {background-color:transparent!important;border-color:transparent!important;font-weight:600!important;}
+#books :is(.bookRow-container,.listRow-container,.container),#notes {border-radius:var(--pk-control-radius)!important;}
+#books :is(.bookRow-container,.listRow-container):hover {background-color:var(--pk-hover)!important;}
+#books :is(.bookRow,.listRow):is(.selected,[aria-selected="true"]) > div {background-color:var(--pk-select)!important;color:var(--pk-text)!important;}
+#cards {border-color:transparent!important;}
+#cards :is(tr,li)[aria-selected="true"] {--selected-item-color:var(--pk-select);--selected-item-text-color:var(--pk-text);}
+#detailsPane :is(h1,h2,h3),#notes h2 {font-weight:650!important;}
+#detailsPane :is(section,#notes) {border-color:var(--pk-border)!important;}
+#notes {background-color:var(--pk-control)!important;padding-inline:8px;}
+:is(#booksPane,#cardsPane,#detailsPane) :is(button,input,textarea,select) {border-radius:var(--pk-control-radius)!important;}
+:is(#booksPane,#cardsPane,#detailsPane) :is(input[type="search"],input[type="text"],input[type="email"],input[type="tel"],textarea) {background-color:var(--pk-control)!important;color:var(--pk-text)!important;border-color:var(--pk-border)!important;}
+:is(#booksPane,#cardsPane,#detailsPane) :focus-visible {outline:2px solid var(--pk-accent)!important;outline-offset:-2px!important;}
+#booksSplitter,#sharedSplitter {background-color:transparent!important;border-color:transparent!important;}
+#booksSplitter:hover,#sharedSplitter:hover {background-color:var(--pk-accent)!important;}
+@media (max-width:1150px) {
+ body {--ab-pane-min-width:180px;--ab-cards-pane-min-width:250px;--ab-details-pane-min-width:300px;--ab-detail-section-padding:10px;--ab-contact-padding:12px;}
+ #booksPane,#cardsPane,#detailsPane {margin:2px;}
+}
+@media (max-width:800px) {
+ body {--ab-pane-min-width:140px;--ab-cards-pane-min-width:180px;--ab-details-pane-min-width:240px;}
+}
+}
+}

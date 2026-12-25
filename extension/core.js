@@ -26,7 +26,14 @@
         return 'Applied to native Thunderbird. '+(change.layout?'Layout is shared across mail tabs.':'');
       }finally{busy=false;}
     }
-    return {perform,canUndo:id=>history?.id===id};
+    async function applyWorkspace(ids,kind){
+      if(!['modern','focus','classic','wide','list'].includes(kind))throw Error('Unknown workspace preset.');
+      const change=kind==='list'?{layout:'vertical',folderPaneVisible:true,messagePaneVisible:false}:kind==='focus'?{layout:'vertical',folderPaneVisible:false,messagePaneVisible:true}:presets[kind];
+      let updated=0,failed=0;
+      for(const id of [...new Set(ids)]){try{const tab=await api.get(id);if(Object.keys(change).some(k=>tab[k]===undefined))throw Error('Unavailable');await api.update(id,change);const after=await api.get(id);if(Object.keys(change).some(k=>after[k]!==change[k]))throw Error('Not applied');updated++;}catch(_){failed++;}}
+      history=null;return {updated,failed};
+    }
+    return {perform,applyWorkspace,canUndo:id=>history?.id===id};
   }
   root.TBUX={create};
 })(typeof globalThis==='object'?globalThis:this);

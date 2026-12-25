@@ -1,0 +1,9 @@
+@-moz-document url("about:3pane"), url("chrome://messenger/content/about3Pane.xhtml") {
+@media (not (forced-colors: active)) {
+#threadTree :is(.card-container,.thread-card-container)[data-pk-initial]::before {
+ background-color:color-mix(in srgb,var(--pk-avatar-account,var(--pk-control)) 30%,var(--pk-paper));
+ border-color:var(--pk-avatar-account,var(--pk-border));
+ color:var(--pk-text);
+}
+}
+}

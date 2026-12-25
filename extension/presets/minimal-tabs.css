@@ -1,0 +1,16 @@
+/* Native tab stack: keep scrollbox, close buttons, drag/drop and keyboard navigation. */
+@-moz-document url("chrome://messenger/content/messenger.xhtml") {
+@media (not (forced-colors: active)) {
+#tabs-toolbar {--tabs-toolbar-background-color:var(--pk-bg)!important;--tabs-toolbar-box-shadow:none!important;background-image:none!important;background-color:var(--pk-bg)!important;border-color:transparent!important;box-shadow:none!important;padding:3px 6px!important;}
+#tabmail-tabs,#tabmail-arrowscrollbox {background-color:var(--pk-bg)!important;border-color:transparent!important;box-shadow:none!important;}
+#tabmail-tabs .tabmail-tab {border-radius:var(--pk-control-radius)!important;box-shadow:none!important;border-color:transparent!important;margin-inline:2px!important;background-color:transparent!important;color:var(--pk-muted)!important;max-inline-size:clamp(140px,22vw,240px)!important;}
+#tabmail-tabs .tab-background {background-image:none!important;background-color:transparent!important;border-radius:var(--pk-control-radius)!important;box-shadow:none!important;}
+#tabmail-tabs .tabmail-tab:not([selected="true"]):hover .tab-background {background-color:var(--pk-hover)!important;}
+#tabmail-tabs .tabmail-tab[selected="true"] {color:var(--pk-text)!important;background-color:transparent!important;}
+#tabmail-tabs .tabmail-tab[selected="true"] .tab-background,#tabmail-tabs .tab-background[selected] {background-color:var(--pk-paper)!important;background-image:none!important;box-shadow:inset 0 -2px var(--pk-accent)!important;}
+#tabmail-tabs .tab-line {background-color:transparent!important;box-shadow:none!important;}
+#tabmail-tabs .tab-close-button {border-radius:var(--pk-control-radius)!important;}
+#tabmail-tabs .tab-close-button:hover {background-color:var(--pk-hover)!important;}
+#tabmail-tabs .tabmail-tab:focus-visible {outline:2px solid var(--pk-accent)!important;outline-offset:-2px!important;}
+}
+}
