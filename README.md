@@ -4,11 +4,7 @@
 
 A quieter, more considered email experience for Thunderbird. Native first, lightweight and configurable.
 
-<<<<<<< Updated upstream
-**Made by [PK Studio](https://pkozera.com)** · [Thunderbird Add-on Download](https://addons.thunderbird.net/en-US/thunderbird/addon/thunderbird-ux/)
-=======
 **Made by PK Studio** · [pkozera.com](https://pkozera.com) · [GitHub](https://github.com/pawel-kozera/thunderbird-ux) · [Thunderbird Add-ons](https://addons.thunderbird.net/en-US/thunderbird/addon/thunderbird-ux/)
->>>>>>> Stashed changes
 
 Thunderbird UX refines the existing desktop interface rather than replacing it. It uses plain JavaScript, CSS and SVG, with no runtime frameworks, accounts, servers or telemetry. Thunderbird remains responsible for receiving, reading, composing and sending mail.
 
@@ -37,14 +33,10 @@ Requires Thunderbird **162.x** (desktop). Other versions are not declared compat
 
 1. Download `thunderbird-ux-v1.6.4.xpi` from [GitHub Releases](https://github.com/pawel-kozera/thunderbird-ux/releases/latest).
 2. In Thunderbird, open **Add-ons and Themes**, click the gear and choose **Install Add-on From File**.
-3. Select the XPI and review the permission prompt. Restart Thunderbird after installing.
+3. Select the XPI and review the permission prompt. Restart Thunderbird after installing or updating.
 4. Open **Thunderbird UX → Preferences**, choose your appearance and select **Apply appearance**.
 
-<<<<<<< Updated upstream
-For the intended layout, choose Modern or Focus under Workspace, and use Thunderbird's Cards View.
-=======
 For the intended layout, choose Modern or Focus under Workspace, and use Thunderbird's Cards View. Existing users can install over v1.3–1.6.2 without changing their add-on identity. If upgrading from the old three-component releases, switch to Thunderbird's System theme and disable the separate Thunderbird UX Theme and Controls before updating the Native component.
->>>>>>> Stashed changes
 
 ### Settings
 
