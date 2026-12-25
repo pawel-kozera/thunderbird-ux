@@ -57,11 +57,13 @@ For the intended layout, choose Modern or Focus under Workspace, and use Thunder
 | Advanced | Appearance on/off, reduced motion, import/export and troubleshooting |
 | About | Official add-on listing, source, issues and PK Studio |
 
-Appearance changes take effect on Apply. Reopen the affected tab or Write window if needed. Layout and grouping changes use native Thunderbird commands and take effect immediately. Use Thunderbird's own settings for message density, sender name formatting, card row count and email body font size.
 Appearance changes take effect on Apply. Reopen the affected tab or Write window if needed. Layout and grouping changes use native Thunderbird commands and take effect immediately. Use Thunderbird's own settings for sender name formatting and email body font size. Existing installations keep their appearance preferences; enable the new styling options or choose a ready-made setup.
 
 ### Apply a layout to all folders
+
 Appearance styling and Cards/Table View are global. Pane arrangement is shared between mail tabs; folder and reader visibility can differ. Under Workspace, select a mail tab or all open mail tabs and choose a layout. Save a named launch preference to reapply it when the extension starts. New tabs opened later follow Thunderbird's own behaviour.
+
+Sorting and grouping are folder-specific. Use the selected folder's settings or choose new values, then save defaults for new folders, apply to all existing folders, or both. Existing folder changes require confirmation, replace per-folder view metadata and have no single-step undo. Failed folders are counted. For selected folders and subfolders use Thunderbird Settings → Appearance → Choose. Native preferences persist after disabling the add-on. The Today Pane is toggled independently through Thunderbird's native control. No automatic bulk folder operation runs on startup.
 
 ### Optional Conversations support
 
@@ -73,7 +75,6 @@ In Mail experience, enable Show sender avatars and optionally Colour avatars by 
 
 ## Permissions and privacy
 
-Thunderbird UX uses storage for preferences, theme for colours and management to detect legacy components and optional Conversations support. The Experiment API requires Thunderbird's unrestricted-access permission because native desktop surfaces cannot all be styled through ordinary themes. Review the source before installing if you have concerns about this permission. There are no external network requests in the extension, and no message body processing, account sync or full-inbox scanning. Optional initials use visible sender labels locally; diagnostics contain interface counts and technical state rather than email contents. Native mail actions and security protections are not replaced. The Conversations adapter adjusts its junk warning appearance while retaining its meaning and actions.
 Thunderbird UX uses storage for preferences, theme for colours and management to detect legacy components and optional Conversations support. The Experiment API requires Thunderbird's unrestricted-access permission because native desktop surfaces cannot all be styled through ordinary themes. Review the source before installing if you have concerns about this permission. There are no background external network requests, message body processing or account sync. An explicitly confirmed bulk operation accesses folder databases only to update view metadata, not to iterate messages. Links open the official websites when clicked. Optional initials use visible sender labels locally; diagnostics contain interface counts and technical state rather than email contents. Native mail actions and security protections are not replaced. The Conversations adapter adjusts its junk warning appearance while retaining its meaning and actions.
 
 Disable custom appearance under Advanced, or disable the extension, to remove its styling. Native layout changes persist until changed again. Preferences remain local.
